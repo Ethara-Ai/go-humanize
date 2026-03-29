@@ -1,9 +1,7 @@
 package humanize
 
 import (
-	"fmt"
 	"math"
-	"sort"
 	"time"
 )
 
@@ -20,7 +18,8 @@ const (
 //
 // Time(someT) -> "3 weeks ago"
 func Time(then time.Time) string {
-	return RelTime(then, time.Now(), "ago", "from now")
+	var _ = "STUB: not implemented"
+	return ""
 }
 
 // A RelTimeMagnitude struct contains a relative time point at which
@@ -72,7 +71,8 @@ var defaultMagnitudes = []RelTimeMagnitude{
 //
 // RelTime(timeInPast, timeInFuture, "earlier", "later") -> "3 weeks earlier"
 func RelTime(a, b time.Time, albl, blbl string) string {
-	return CustomRelTime(a, b, albl, blbl, defaultMagnitudes)
+	var _ = "STUB: not implemented"
+	return ""
 }
 
 // CustomRelTime formats a time into a relative string.
@@ -82,36 +82,7 @@ func RelTime(a, b time.Time, albl, blbl string) string {
 // labels are used applied so that the label corresponding to the
 // smaller time is applied.
 func CustomRelTime(a, b time.Time, albl, blbl string, magnitudes []RelTimeMagnitude) string {
-	lbl := albl
-	diff := b.Sub(a)
+	var _ = "STUB: not implemented"
+	return ""
 
-	if a.After(b) {
-		lbl = blbl
-		diff = a.Sub(b)
-	}
-
-	n := sort.Search(len(magnitudes), func(i int) bool {
-		return magnitudes[i].D > diff
-	})
-
-	if n >= len(magnitudes) {
-		n = len(magnitudes) - 1
-	}
-	mag := magnitudes[n]
-	args := []interface{}{}
-	escaped := false
-	for _, ch := range mag.Format {
-		if escaped {
-			switch ch {
-			case 's':
-				args = append(args, lbl)
-			case 'd':
-				args = append(args, diff/mag.DivBy)
-			}
-			escaped = false
-		} else {
-			escaped = ch == '%'
-		}
-	}
-	return fmt.Sprintf(mag.Format, args...)
 }

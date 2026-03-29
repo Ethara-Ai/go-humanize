@@ -1,10 +1,7 @@
 package humanize
 
 import (
-	"fmt"
 	"math/big"
-	"strings"
-	"unicode"
 )
 
 var (
@@ -110,18 +107,8 @@ var bigBytesSizeTable = map[string]*big.Int{
 var ten = big.NewInt(10)
 
 func humanateBigBytes(s, base *big.Int, sizes []string) string {
-	if s.Cmp(ten) < 0 {
-		return fmt.Sprintf("%d B", s)
-	}
-	c := (&big.Int{}).Set(s)
-	val, mag := oomm(c, base, len(sizes)-1)
-	suffix := sizes[mag]
-	f := "%.0f %s"
-	if val < 10 {
-		f = "%.1f %s"
-	}
-
-	return fmt.Sprintf(f, val, suffix)
+	var _ = "STUB: not implemented"
+	return ""
 
 }
 
@@ -131,8 +118,9 @@ func humanateBigBytes(s, base *big.Int, sizes []string) string {
 //
 // BigBytes(82854982) -> 83 MB
 func BigBytes(s *big.Int) string {
-	sizes := []string{"B", "kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB", "RB", "QB"}
-	return humanateBigBytes(s, bigSIExp, sizes)
+	var _ = "STUB: not implemented"
+	return ""
+
 }
 
 // BigIBytes produces a human readable representation of an IEC size.
@@ -141,8 +129,9 @@ func BigBytes(s *big.Int) string {
 //
 // BigIBytes(82854982) -> 79 MiB
 func BigIBytes(s *big.Int) string {
-	sizes := []string{"B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "ZiB", "YiB", "RiB", "QiB"}
-	return humanateBigBytes(s, bigIECExp, sizes)
+	var _ = "STUB: not implemented"
+	return ""
+
 }
 
 // ParseBigBytes parses a string representation of bytes into the number
@@ -153,37 +142,7 @@ func BigIBytes(s *big.Int) string {
 // ParseBigBytes("42 MB") -> 42000000, nil
 // ParseBigBytes("42 mib") -> 44040192, nil
 func ParseBigBytes(s string) (*big.Int, error) {
-	lastDigit := 0
-	hasComma := false
-	for _, r := range s {
-		if !(unicode.IsDigit(r) || r == '.' || r == ',') {
-			break
-		}
-		if r == ',' {
-			hasComma = true
-		}
-		lastDigit++
-	}
+	var _ = "STUB: not implemented"
+	return new(big.Int), nil
 
-	num := s[:lastDigit]
-	if hasComma {
-		num = strings.Replace(num, ",", "", -1)
-	}
-
-	val := &big.Rat{}
-	_, err := fmt.Sscanf(num, "%f", val)
-	if err != nil {
-		return nil, err
-	}
-
-	extra := strings.ToLower(strings.TrimSpace(s[lastDigit:]))
-	if m, ok := bigBytesSizeTable[extra]; ok {
-		mv := (&big.Rat{}).SetInt(m)
-		val.Mul(val, mv)
-		rv := &big.Int{}
-		rv.Div(val.Num(), val.Denom())
-		return rv, nil
-	}
-
-	return nil, fmt.Errorf("unhandled size name: %v", extra)
 }
